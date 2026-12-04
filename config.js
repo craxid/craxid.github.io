@@ -24,7 +24,7 @@ const CONFIG = {
 
   whatsappUrl: "/bot/",
   telegramUrl: "https://t.me/suratempo_bot",
-  botGroupUrl: "https://s.id/CrXGC",
+  botGroupUrl: "https://bit.ly/3XMaR7e",
 
   // URL Worker broadcast (Cloudflare Worker + KV). kosongin buat matiin
   // banner pengumuman. diisi abis worker di-deploy.
