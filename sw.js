@@ -1,4 +1,4 @@
-const CACHE_NAME = "craxid-project-v21";
+const CACHE_NAME = "craxid-project-v22";
 
 const STATIC_ASSETS = [
   "/",
