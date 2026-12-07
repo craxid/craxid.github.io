@@ -110,6 +110,17 @@
     .alt-downloads a { color: var(--accent); font-weight: 600; text-decoration: none; white-space: nowrap; }
     .app-about h3 { margin: 24px 0 8px; font-size: 1.08rem; }
     .app-about p { color: var(--text); line-height: 1.65; margin: 0 0 10px; }
+    .about-body { position: relative; overflow: hidden; max-height: 74px; transition: max-height .35s ease; }
+    .about-body.open { max-height: 1600px; }
+    .about-body:not(.open)::after {
+      content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 40px;
+      background: linear-gradient(transparent, var(--glass-bg));
+    }
+    .about-toggle {
+      background: none; border: none; cursor: pointer; padding: 8px 0 0;
+      color: var(--accent); font-weight: 700; font-size: .95rem; font-family: inherit;
+    }
+    .about-toggle i { margin-left: 5px; font-size: .8rem; }
     .app-feats { list-style: none; padding: 0; margin: 10px 0 0; }
     .app-feats li { display: flex; gap: 12px; padding: 7px 0; line-height: 1.5; }
     .app-feats i { color: var(--accent); width: 20px; text-align: center; margin-top: 4px; flex: 0 0 auto; }
@@ -178,6 +189,7 @@
 
             <div class="app-about">
               <h3>Tentang aplikasi ini</h3>
+              <div class="about-body">
               <p>Pemutar musik Android dengan mesin putar ala YouTube Music. Cari dan putar lagu tanpa batas, baca lirik yang tersinkron, unduh lagu sampai kualitas Hi-Res, dan atur suara pakai equalizer 10 pita. Tampilannya meniru YouTube Music, jadi langsung terasa akrab.</p>
               <ul class="app-feats">
                 <li><i class="fa-solid fa-play"></i><span>Streaming lagu ala YouTube Music, pencarian mengutamakan lagu resmi dan dimuat bertahap.</span></li>
@@ -187,6 +199,8 @@
                 <li><i class="fa-solid fa-folder-open"></i><span>Perpustakaan musik lokal, playlist, lagu favorit, antrean putar, dan pewaktu tidur.</span></li>
                 <li><i class="fa-solid fa-rotate"></i><span>Pembaruan versi baru langsung dari dalam aplikasi.</span></li>
               </ul>
+              </div>
+              <button class="about-toggle" type="button" aria-expanded="false">Luaskan<i class="fa-solid fa-chevron-down"></i></button>
               <h3>Info aplikasi</h3>
               <table class="app-info">
                 <tr><td>Diperbarui</td><td>7 Desember 2026</td></tr>
@@ -225,6 +239,7 @@
 
             <div class="app-about">
               <h3>Tentang aplikasi ini</h3>
+              <div class="about-body">
               <p>Nonton YouTube versi web tanpa iklan, intro dilewati otomatis. Pagarnya yang berjaga, kamu rebahan aja. Magerin membuka YouTube versi web di WebView yang sudah dirapikan: iklan dihadang tiga lapis, intro dan outro ada tombol lewatinya, dan video tetap jalan walau layar mati.</p>
               <ul class="app-feats">
                 <li><i class="fa-solid fa-shield-halved"></i><span>Anti iklan 3 lapis: blokir domain iklan, sembunyikan slot iklan di halaman, dan lewati iklan video otomatis.</span></li>
@@ -233,6 +248,8 @@
                 <li><i class="fa-solid fa-expand"></i><span>Layar penuh bersih sampai ke area kamera punch hole, tanpa bilah hitam miring.</span></li>
                 <li><i class="fa-solid fa-gear"></i><span>Layar awal native untuk semua setelan dan hapus data login, login Google tersimpan antar sesi.</span></li>
               </ul>
+              </div>
+              <button class="about-toggle" type="button" aria-expanded="false">Luaskan<i class="fa-solid fa-chevron-down"></i></button>
               <h3>Info aplikasi</h3>
               <table class="app-info">
                 <tr><td>Versi</td><td>1.0.0 (persiapan rilis)</td></tr>
@@ -272,6 +289,16 @@
         var name = detail.querySelector(".app-name");
         if (name) document.title = name.textContent + " - CraXID Project";
       }
+      document.querySelectorAll(".about-toggle").forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          var body = btn.previousElementSibling;
+          var open = body.classList.toggle("open");
+          btn.setAttribute("aria-expanded", open ? "true" : "false");
+          btn.innerHTML = open
+            ? 'Ciutkan<i class="fa-solid fa-chevron-up"></i>'
+            : 'Luaskan<i class="fa-solid fa-chevron-down"></i>';
+        });
+      });
       ["craxid/mousike", "craxid/magerin"].forEach(function (repo) {
         fetch("https://api.github.com/repos/" + repo)
           .then(function (r) { return r.ok ? r.json() : null; })
