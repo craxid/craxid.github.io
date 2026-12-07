@@ -167,7 +167,7 @@
                 <h2 class="app-name">Mousike</h2>
                 <p class="app-dev">CraXID</p>
                 <p class="app-cat">Musik &amp; Audio</p>
-                <p class="app-rating"><i class="fa-solid fa-star"></i> <span data-stars="craxid/mousike">12</span> di GitHub</p>
+                <p class="app-rating"><i class="fa-solid fa-star"></i> <span data-stars="craxid/mousike">12</span> di GitHub&nbsp;·&nbsp; <i class="fa-solid fa-download"></i> <span data-downloads="craxid/mousike">0</span> kali diunduh</p>
               </div>
             </div>
 
@@ -221,7 +221,7 @@
                 <h2 class="app-name">LazyTube</h2>
                 <p class="app-dev">CraXID</p>
                 <p class="app-cat">Hiburan · YouTube versi web</p>
-                <p class="app-rating"><i class="fa-solid fa-star"></i> <span data-stars="craxid/lazytube">0</span> di GitHub</p>
+                <p class="app-rating"><i class="fa-solid fa-star"></i> <span data-stars="craxid/lazytube">0</span> di GitHub&nbsp;·&nbsp; <i class="fa-solid fa-download"></i> <span data-downloads="craxid/lazytube">0</span> kali diunduh</p>
               </div>
             </div>
 
@@ -308,7 +308,7 @@
               el.textContent = d.stargazers_count;
             });
           })
-          .catch(function () {});
+          .catch(function () {}); fetch("https://api.github.com/repos/" + repo + "/releases?per_page=100").then(function (r) { return r.ok ? r.json() : null; }).then(function (releases) { if (!Array.isArray(releases)) return; var total = 0; releases.forEach(function (release) { (release.assets || []).forEach(function (asset) { total += asset.download_count || 0; }); }); document.querySelectorAll('[data-downloads="' + repo + '"]').forEach(function (el) { el.textContent = total.toLocaleString("id-ID"); }); }).catch(function () {});
       });
     })();
   </script>
