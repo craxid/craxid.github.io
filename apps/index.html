@@ -46,26 +46,28 @@
   <style>
     .apps-wrap { max-width: 880px; margin: 0 auto; text-align: left; }
 
-    /* daftar aplikasi: cuma ikon, nama, rating */
-    .store-grid {
-      display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
-      gap: 18px; margin: 28px 0 8px;
+    /* daftar aplikasi: gaya Play Store, baris vertikal */
+    .app-list { margin: 28px 0 8px; }
+    .app-row {
+      display: flex; gap: 14px; align-items: center;
+      padding: 12px 4px;
+      border-bottom: 1px solid color-mix(in srgb, var(--text) 12%, transparent);
+      text-decoration: none; color: var(--text);
     }
-    .store-tile {
-      display: block; text-decoration: none; color: var(--text);
-      background: var(--glass-bg);
-      border: 1px solid color-mix(in srgb, var(--text) 12%, transparent);
-      border-radius: 22px; padding: 20px 14px 16px; text-align: center;
-      box-shadow: 0 8px 22px var(--glass-shadow);
-    }
-    .store-tile:hover { border-color: var(--accent); }
-    .store-tile img {
-      width: 84px; height: 84px; border-radius: 21px;
+    .app-row:hover .app-row-name { color: var(--accent); }
+    .app-row-icon {
+      width: 56px; height: 56px; border-radius: 14px; flex: 0 0 auto;
       box-shadow: 0 5px 14px rgba(0,0,0,.25);
     }
-    .store-tile .t-name { font-weight: 700; font-size: 1.05rem; margin: 12px 0 5px; }
-    .store-tile .t-stars { color: var(--muted); font-size: .9rem; }
-    .store-tile .t-stars i { color: #f5a623; }
+    .app-row-text { flex: 1; min-width: 0; }
+    .app-row-name { font-weight: 700; font-size: 16px; }
+    .app-row-dev { color: var(--muted); font-size: 13px; }
+    .app-row-desc {
+      color: var(--muted); font-size: 13px;
+      white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+    }
+    .app-row-meta { color: var(--muted); font-size: 12.5px; }
+    .app-row-meta i { color: #f5a623; }
 
     /* detail aplikasi */
     .back-apps { display: inline-block; margin: 18px 0 0; color: var(--accent); font-weight: 600; text-decoration: none; }
@@ -141,20 +143,109 @@
       <button id="themeToggle" class="theme-toggle" aria-label="Toggle theme"></button>
 
       <h1 class="page-title">Aplikasi</h1>
-      <p class="page-subtitle" id="appsSubtitle">Aplikasi Android buatan CraXID. Gratis, unduh langsung APK-nya. Ketuk aplikasinya buat lihat detail.</p>
+      <p class="page-subtitle" id="appsSubtitle">Aplikasi Android buatan CraXID dan aplikasi gratis pilihan. Gratis, unduh langsung APK-nya. Ketuk aplikasinya buat lihat detail.</p>
 
       <div class="apps-wrap">
 
-        <div class="store-grid" id="storeGrid">
-          <a class="store-tile" href="?id=id.my.hxa.musik">
-            <img src="mousike.png" alt="Ikon Mousike" loading="lazy" />
-            <div class="t-name">Mousike</div>
-            <div class="t-stars"><i class="fa-solid fa-star"></i> <span data-stars="craxid/mousike">12</span></div>
+        <div class="app-list" id="storeGrid">
+          <a class="app-row" href="?id=id.my.hxa.musik">
+            <img class="app-row-icon" src="mousike.png" alt="Mousike" loading="lazy" />
+            <div class="app-row-text">
+              <div class="app-row-name">Mousike</div>
+              <div class="app-row-dev">CraXID</div>
+              <div class="app-row-desc">Pemutar musik streaming gratis dengan lirik dan unduhan FLAC.</div>
+              <div class="app-row-meta"><i class="fa-solid fa-star"></i> <span data-stars="craxid/mousike">12</span> · <i class="fa-solid fa-download"></i> <span data-downloads="craxid/mousike">0</span>x diunduh</div>
+            </div>
           </a>
-          <a class="store-tile" href="?id=id.my.hxa.video">
-            <img src="lazytube.png" alt="Ikon LazyTube" loading="lazy" />
-            <div class="t-name">LazyTube</div>
-            <div class="t-stars"><i class="fa-solid fa-star"></i> <span data-stars="craxid/lazytube">0</span></div>
+          <a class="app-row" href="?id=id.my.hxa.video">
+            <img class="app-row-icon" src="lazytube.png" alt="LazyTube" loading="lazy" />
+            <div class="app-row-text">
+              <div class="app-row-name">LazyTube</div>
+              <div class="app-row-dev">CraXID</div>
+              <div class="app-row-desc">Nonton YouTube tanpa iklan, bisa diputar di latar belakang.</div>
+              <div class="app-row-meta"><i class="fa-solid fa-star"></i> <span data-stars="craxid/lazytube">0</span> · <i class="fa-solid fa-download"></i> <span data-downloads="craxid/lazytube">0</span>x diunduh</div>
+            </div>
+          </a>
+          <a class="app-row" href="?id=com.whatsapp">
+            <img class="app-row-icon" src="com.whatsapp.png" alt="WhatsApp" loading="lazy" />
+            <div class="app-row-text">
+              <div class="app-row-name">WhatsApp</div>
+              <div class="app-row-dev">WhatsApp LLC</div>
+              <div class="app-row-desc">Kirim pesan, telepon, dan video call gratis ke seluruh dunia.</div>
+              <div class="app-row-meta">v2.26.47.82 · 104,6 MB · XAPK</div>
+            </div>
+          </a>
+          <a class="app-row" href="?id=org.telegram.messenger">
+            <img class="app-row-icon" src="org.telegram.messenger.png" alt="Telegram" loading="lazy" />
+            <div class="app-row-text">
+              <div class="app-row-name">Telegram</div>
+              <div class="app-row-dev">Telegram FZ-LLC</div>
+              <div class="app-row-desc">Pesan instan berbasis cloud yang cepat dan tersinkron di semua perangkat.</div>
+              <div class="app-row-meta">v13.4.4 · 53,5 MB · XAPK</div>
+            </div>
+          </a>
+          <a class="app-row" href="?id=com.instagram.android">
+            <img class="app-row-icon" src="com.instagram.android.png" alt="Instagram" loading="lazy" />
+            <div class="app-row-text">
+              <div class="app-row-name">Instagram</div>
+              <div class="app-row-dev">Instagram</div>
+              <div class="app-row-desc">Berbagi foto dan video, Stories, dan Reels, plus terhubung dengan kreator favorit.</div>
+              <div class="app-row-meta">v457.0.0.55.73 · 156,3 MB · XAPK</div>
+            </div>
+          </a>
+          <a class="app-row" href="?id=com.zhiliaoapp.musically">
+            <img class="app-row-icon" src="com.zhiliaoapp.musically.png" alt="TikTok" loading="lazy" />
+            <div class="app-row-text">
+              <div class="app-row-name">TikTok</div>
+              <div class="app-row-dev">TikTok Pte. Ltd.</div>
+              <div class="app-row-desc">Tonton dan buat video pendek yang dipersonalisasi sesuai minatmu.</div>
+              <div class="app-row-meta">v48.1.3 · 469 MB · APK</div>
+            </div>
+          </a>
+          <a class="app-row" href="?id=com.spotify.music">
+            <img class="app-row-icon" src="com.spotify.music.png" alt="Spotify" loading="lazy" />
+            <div class="app-row-text">
+              <div class="app-row-name">Spotify</div>
+              <div class="app-row-dev">Spotify AB</div>
+              <div class="app-row-desc">Streaming jutaan lagu, podcast, dan audiobook dalam satu aplikasi.</div>
+              <div class="app-row-meta">v9.2.6.2785 · 152,3 MB · APK</div>
+            </div>
+          </a>
+          <a class="app-row" href="?id=com.lemon.lvoverseas">
+            <img class="app-row-icon" src="com.lemon.lvoverseas.png" alt="CapCut" loading="lazy" />
+            <div class="app-row-text">
+              <div class="app-row-name">CapCut</div>
+              <div class="app-row-dev">Bytedance Pte. Ltd.</div>
+              <div class="app-row-desc">Editor video lengkap untuk memotong, memberi efek, animasi, dan musik.</div>
+              <div class="app-row-meta">v20.5.0 · 315,1 MB · APK</div>
+            </div>
+          </a>
+          <a class="app-row" href="?id=com.facebook.katana">
+            <img class="app-row-icon" src="com.facebook.katana.png" alt="Facebook" loading="lazy" />
+            <div class="app-row-text">
+              <div class="app-row-name">Facebook</div>
+              <div class="app-row-dev">Meta Platforms, Inc.</div>
+              <div class="app-row-desc">Terhubung dengan teman, kreator, dan komunitas, plus marketplace lokal.</div>
+              <div class="app-row-meta">v589.0.0.103.55 · 129 MB · XAPK</div>
+            </div>
+          </a>
+          <a class="app-row" href="?id=org.videolan.vlc">
+            <img class="app-row-icon" src="org.videolan.vlc.png" alt="VLC for Android" loading="lazy" />
+            <div class="app-row-text">
+              <div class="app-row-name">VLC for Android</div>
+              <div class="app-row-dev">Videolabs</div>
+              <div class="app-row-desc">Pemutar multimedia yang memutar hampir semua format audio dan video.</div>
+              <div class="app-row-meta">v3.7.2 · 47,4 MB · APK</div>
+            </div>
+          </a>
+          <a class="app-row" href="?id=com.apkcombo.installer">
+            <img class="app-row-icon" src="com.apkcombo.installer.png" alt="APKCombo Installer" loading="lazy" />
+            <div class="app-row-text">
+              <div class="app-row-name">APKCombo Installer</div>
+              <div class="app-row-dev">APKCombo</div>
+              <div class="app-row-desc">Installer resmi APKCombo untuk memasang berkas XAPK dan paket split.</div>
+              <div class="app-row-meta">v1.0.6 · 3,0 MB · APK</div>
+            </div>
           </a>
         </div>
 
@@ -260,6 +351,352 @@
           </article>
         </div>
 
+        <div id="detail-com.whatsapp" hidden>
+          <a class="back-apps" href="./"><i class="fa-solid fa-arrow-left"></i> Semua Aplikasi</a>
+          <article class="app-card">
+            <div class="app-head">
+              <img class="app-icon" src="com.whatsapp.png" alt="Ikon WhatsApp" loading="lazy" />
+              <div>
+                <h2 class="app-name">WhatsApp</h2>
+                <p class="app-dev">WhatsApp LLC</p>
+              </div>
+            </div>
+            <div class="app-stats">
+              <div><i class="fa-solid fa-tag" style="display:block;font-size:22px;margin-bottom:6px;color:var(--accent)"></i><div class="v"><span data-ver="com.whatsapp">2.26.47.82</span></div></div>
+              <div><i class="fa-solid fa-file-arrow-down" style="display:block;font-size:22px;margin-bottom:6px;color:var(--accent)"></i><div class="v"><span data-ukuran="com.whatsapp">104,6 MB</span></div></div>
+              <div><i class="fa-brands fa-android" style="display:block;font-size:22px;margin-bottom:6px;color:var(--accent)"></i><div class="v">6.0+</div></div>
+            </div>
+            <a class="btn-install" href="https://apk.hxa.my.id/api/download?pkg=com.whatsapp">
+              <i class="fa-solid fa-download"></i> Unduh XAPK
+            </a>
+            <div class="app-about">
+              <h3>Tentang aplikasi ini</h3>
+              <div class="about-body">
+              <p>Kirim pesan, telepon, dan video call gratis ke seluruh dunia.</p>
+              <p>Berkas aplikasi ini berformat XAPK (paket split) sehingga tidak bisa dipasang langsung. Pasang dulu aplikasi <a href="?id=com.apkcombo.installer">APKCombo Installer</a>, lalu buka berkas ini dari aplikasi tersebut.</p>
+              </div>
+              <button class="about-toggle" type="button" aria-expanded="false">Luaskan<i class="fa-solid fa-chevron-down"></i></button>
+              <h3>Info aplikasi</h3>
+              <table class="app-info">
+                <tr><td>Paket</td><td>com.whatsapp</td></tr>
+                <tr><td>Pengembang</td><td>WhatsApp LLC</td></tr>
+                <tr><td>Versi</td><td>v2.26.47.82</td></tr>
+                <tr><td>Ukuran</td><td>104,6 MB</td></tr>
+                <tr><td>Android minimal</td><td>6.0+</td></tr>
+                <tr><td>Format</td><td>XAPK</td></tr>
+                <tr><td>Sumber</td><td>APKCombo</td></tr>
+              </table>
+            </div>
+          </article>
+        </div>
+
+        <div id="detail-org.telegram.messenger" hidden>
+          <a class="back-apps" href="./"><i class="fa-solid fa-arrow-left"></i> Semua Aplikasi</a>
+          <article class="app-card">
+            <div class="app-head">
+              <img class="app-icon" src="org.telegram.messenger.png" alt="Ikon Telegram" loading="lazy" />
+              <div>
+                <h2 class="app-name">Telegram</h2>
+                <p class="app-dev">Telegram FZ-LLC</p>
+              </div>
+            </div>
+            <div class="app-stats">
+              <div><i class="fa-solid fa-tag" style="display:block;font-size:22px;margin-bottom:6px;color:var(--accent)"></i><div class="v"><span data-ver="org.telegram.messenger">13.4.4</span></div></div>
+              <div><i class="fa-solid fa-file-arrow-down" style="display:block;font-size:22px;margin-bottom:6px;color:var(--accent)"></i><div class="v"><span data-ukuran="org.telegram.messenger">53,5 MB</span></div></div>
+              <div><i class="fa-brands fa-android" style="display:block;font-size:22px;margin-bottom:6px;color:var(--accent)"></i><div class="v">12L+</div></div>
+            </div>
+            <a class="btn-install" href="https://apk.hxa.my.id/api/download?pkg=org.telegram.messenger">
+              <i class="fa-solid fa-download"></i> Unduh XAPK
+            </a>
+            <div class="app-about">
+              <h3>Tentang aplikasi ini</h3>
+              <div class="about-body">
+              <p>Pesan instan berbasis cloud yang cepat dan tersinkron di semua perangkat.</p>
+              <p>Berkas aplikasi ini berformat XAPK (paket split) sehingga tidak bisa dipasang langsung. Pasang dulu aplikasi <a href="?id=com.apkcombo.installer">APKCombo Installer</a>, lalu buka berkas ini dari aplikasi tersebut.</p>
+              </div>
+              <button class="about-toggle" type="button" aria-expanded="false">Luaskan<i class="fa-solid fa-chevron-down"></i></button>
+              <h3>Info aplikasi</h3>
+              <table class="app-info">
+                <tr><td>Paket</td><td>org.telegram.messenger</td></tr>
+                <tr><td>Pengembang</td><td>Telegram FZ-LLC</td></tr>
+                <tr><td>Versi</td><td>v13.4.4</td></tr>
+                <tr><td>Ukuran</td><td>53,5 MB</td></tr>
+                <tr><td>Android minimal</td><td>12L+</td></tr>
+                <tr><td>Format</td><td>XAPK</td></tr>
+                <tr><td>Sumber</td><td>APKCombo</td></tr>
+              </table>
+            </div>
+          </article>
+        </div>
+
+        <div id="detail-com.instagram.android" hidden>
+          <a class="back-apps" href="./"><i class="fa-solid fa-arrow-left"></i> Semua Aplikasi</a>
+          <article class="app-card">
+            <div class="app-head">
+              <img class="app-icon" src="com.instagram.android.png" alt="Ikon Instagram" loading="lazy" />
+              <div>
+                <h2 class="app-name">Instagram</h2>
+                <p class="app-dev">Instagram</p>
+              </div>
+            </div>
+            <div class="app-stats">
+              <div><i class="fa-solid fa-tag" style="display:block;font-size:22px;margin-bottom:6px;color:var(--accent)"></i><div class="v"><span data-ver="com.instagram.android">457.0.0.55.73</span></div></div>
+              <div><i class="fa-solid fa-file-arrow-down" style="display:block;font-size:22px;margin-bottom:6px;color:var(--accent)"></i><div class="v"><span data-ukuran="com.instagram.android">156,3 MB</span></div></div>
+              <div><i class="fa-brands fa-android" style="display:block;font-size:22px;margin-bottom:6px;color:var(--accent)"></i><div class="v">9+</div></div>
+            </div>
+            <a class="btn-install" href="https://apk.hxa.my.id/api/download?pkg=com.instagram.android">
+              <i class="fa-solid fa-download"></i> Unduh XAPK
+            </a>
+            <div class="app-about">
+              <h3>Tentang aplikasi ini</h3>
+              <div class="about-body">
+              <p>Berbagi foto dan video, Stories, dan Reels, plus terhubung dengan kreator favorit.</p>
+              <p>Berkas aplikasi ini berformat XAPK (paket split) sehingga tidak bisa dipasang langsung. Pasang dulu aplikasi <a href="?id=com.apkcombo.installer">APKCombo Installer</a>, lalu buka berkas ini dari aplikasi tersebut.</p>
+              </div>
+              <button class="about-toggle" type="button" aria-expanded="false">Luaskan<i class="fa-solid fa-chevron-down"></i></button>
+              <h3>Info aplikasi</h3>
+              <table class="app-info">
+                <tr><td>Paket</td><td>com.instagram.android</td></tr>
+                <tr><td>Pengembang</td><td>Instagram</td></tr>
+                <tr><td>Versi</td><td>v457.0.0.55.73</td></tr>
+                <tr><td>Ukuran</td><td>156,3 MB</td></tr>
+                <tr><td>Android minimal</td><td>9+</td></tr>
+                <tr><td>Format</td><td>XAPK</td></tr>
+                <tr><td>Sumber</td><td>APKCombo</td></tr>
+              </table>
+            </div>
+          </article>
+        </div>
+
+        <div id="detail-com.zhiliaoapp.musically" hidden>
+          <a class="back-apps" href="./"><i class="fa-solid fa-arrow-left"></i> Semua Aplikasi</a>
+          <article class="app-card">
+            <div class="app-head">
+              <img class="app-icon" src="com.zhiliaoapp.musically.png" alt="Ikon TikTok" loading="lazy" />
+              <div>
+                <h2 class="app-name">TikTok</h2>
+                <p class="app-dev">TikTok Pte. Ltd.</p>
+              </div>
+            </div>
+            <div class="app-stats">
+              <div><i class="fa-solid fa-tag" style="display:block;font-size:22px;margin-bottom:6px;color:var(--accent)"></i><div class="v"><span data-ver="com.zhiliaoapp.musically">48.1.3</span></div></div>
+              <div><i class="fa-solid fa-file-arrow-down" style="display:block;font-size:22px;margin-bottom:6px;color:var(--accent)"></i><div class="v"><span data-ukuran="com.zhiliaoapp.musically">469 MB</span></div></div>
+              <div><i class="fa-brands fa-android" style="display:block;font-size:22px;margin-bottom:6px;color:var(--accent)"></i><div class="v">6.0+</div></div>
+            </div>
+            <a class="btn-install" href="https://apk.hxa.my.id/api/download?pkg=com.zhiliaoapp.musically">
+              <i class="fa-solid fa-download"></i> Unduh APK
+            </a>
+            <div class="app-about">
+              <h3>Tentang aplikasi ini</h3>
+              <div class="about-body">
+              <p>Tonton dan buat video pendek yang dipersonalisasi sesuai minatmu.</p>
+              </div>
+              <button class="about-toggle" type="button" aria-expanded="false">Luaskan<i class="fa-solid fa-chevron-down"></i></button>
+              <h3>Info aplikasi</h3>
+              <table class="app-info">
+                <tr><td>Paket</td><td>com.zhiliaoapp.musically</td></tr>
+                <tr><td>Pengembang</td><td>TikTok Pte. Ltd.</td></tr>
+                <tr><td>Versi</td><td>v48.1.3</td></tr>
+                <tr><td>Ukuran</td><td>469 MB</td></tr>
+                <tr><td>Android minimal</td><td>6.0+</td></tr>
+                <tr><td>Format</td><td>APK</td></tr>
+                <tr><td>Sumber</td><td>APKCombo</td></tr>
+              </table>
+            </div>
+          </article>
+        </div>
+
+        <div id="detail-com.spotify.music" hidden>
+          <a class="back-apps" href="./"><i class="fa-solid fa-arrow-left"></i> Semua Aplikasi</a>
+          <article class="app-card">
+            <div class="app-head">
+              <img class="app-icon" src="com.spotify.music.png" alt="Ikon Spotify" loading="lazy" />
+              <div>
+                <h2 class="app-name">Spotify</h2>
+                <p class="app-dev">Spotify AB</p>
+              </div>
+            </div>
+            <div class="app-stats">
+              <div><i class="fa-solid fa-tag" style="display:block;font-size:22px;margin-bottom:6px;color:var(--accent)"></i><div class="v"><span data-ver="com.spotify.music">9.2.6.2785</span></div></div>
+              <div><i class="fa-solid fa-file-arrow-down" style="display:block;font-size:22px;margin-bottom:6px;color:var(--accent)"></i><div class="v"><span data-ukuran="com.spotify.music">152,3 MB</span></div></div>
+              <div><i class="fa-brands fa-android" style="display:block;font-size:22px;margin-bottom:6px;color:var(--accent)"></i><div class="v">7.0+</div></div>
+            </div>
+            <a class="btn-install" href="https://apk.hxa.my.id/api/download?pkg=com.spotify.music">
+              <i class="fa-solid fa-download"></i> Unduh APK
+            </a>
+            <div class="app-about">
+              <h3>Tentang aplikasi ini</h3>
+              <div class="about-body">
+              <p>Streaming jutaan lagu, podcast, dan audiobook dalam satu aplikasi.</p>
+              </div>
+              <button class="about-toggle" type="button" aria-expanded="false">Luaskan<i class="fa-solid fa-chevron-down"></i></button>
+              <h3>Info aplikasi</h3>
+              <table class="app-info">
+                <tr><td>Paket</td><td>com.spotify.music</td></tr>
+                <tr><td>Pengembang</td><td>Spotify AB</td></tr>
+                <tr><td>Versi</td><td>v9.2.6.2785</td></tr>
+                <tr><td>Ukuran</td><td>152,3 MB</td></tr>
+                <tr><td>Android minimal</td><td>7.0+</td></tr>
+                <tr><td>Format</td><td>APK</td></tr>
+                <tr><td>Sumber</td><td>APKCombo</td></tr>
+              </table>
+            </div>
+          </article>
+        </div>
+
+        <div id="detail-com.lemon.lvoverseas" hidden>
+          <a class="back-apps" href="./"><i class="fa-solid fa-arrow-left"></i> Semua Aplikasi</a>
+          <article class="app-card">
+            <div class="app-head">
+              <img class="app-icon" src="com.lemon.lvoverseas.png" alt="Ikon CapCut" loading="lazy" />
+              <div>
+                <h2 class="app-name">CapCut</h2>
+                <p class="app-dev">Bytedance Pte. Ltd.</p>
+              </div>
+            </div>
+            <div class="app-stats">
+              <div><i class="fa-solid fa-tag" style="display:block;font-size:22px;margin-bottom:6px;color:var(--accent)"></i><div class="v"><span data-ver="com.lemon.lvoverseas">20.5.0</span></div></div>
+              <div><i class="fa-solid fa-file-arrow-down" style="display:block;font-size:22px;margin-bottom:6px;color:var(--accent)"></i><div class="v"><span data-ukuran="com.lemon.lvoverseas">315,1 MB</span></div></div>
+              <div><i class="fa-brands fa-android" style="display:block;font-size:22px;margin-bottom:6px;color:var(--accent)"></i><div class="v">6.0+</div></div>
+            </div>
+            <a class="btn-install" href="https://apk.hxa.my.id/api/download?pkg=com.lemon.lvoverseas">
+              <i class="fa-solid fa-download"></i> Unduh APK
+            </a>
+            <div class="app-about">
+              <h3>Tentang aplikasi ini</h3>
+              <div class="about-body">
+              <p>Editor video lengkap untuk memotong, memberi efek, animasi, dan musik.</p>
+              </div>
+              <button class="about-toggle" type="button" aria-expanded="false">Luaskan<i class="fa-solid fa-chevron-down"></i></button>
+              <h3>Info aplikasi</h3>
+              <table class="app-info">
+                <tr><td>Paket</td><td>com.lemon.lvoverseas</td></tr>
+                <tr><td>Pengembang</td><td>Bytedance Pte. Ltd.</td></tr>
+                <tr><td>Versi</td><td>v20.5.0</td></tr>
+                <tr><td>Ukuran</td><td>315,1 MB</td></tr>
+                <tr><td>Android minimal</td><td>6.0+</td></tr>
+                <tr><td>Format</td><td>APK</td></tr>
+                <tr><td>Sumber</td><td>APKCombo</td></tr>
+              </table>
+            </div>
+          </article>
+        </div>
+
+        <div id="detail-com.facebook.katana" hidden>
+          <a class="back-apps" href="./"><i class="fa-solid fa-arrow-left"></i> Semua Aplikasi</a>
+          <article class="app-card">
+            <div class="app-head">
+              <img class="app-icon" src="com.facebook.katana.png" alt="Ikon Facebook" loading="lazy" />
+              <div>
+                <h2 class="app-name">Facebook</h2>
+                <p class="app-dev">Meta Platforms, Inc.</p>
+              </div>
+            </div>
+            <div class="app-stats">
+              <div><i class="fa-solid fa-tag" style="display:block;font-size:22px;margin-bottom:6px;color:var(--accent)"></i><div class="v"><span data-ver="com.facebook.katana">589.0.0.103.55</span></div></div>
+              <div><i class="fa-solid fa-file-arrow-down" style="display:block;font-size:22px;margin-bottom:6px;color:var(--accent)"></i><div class="v"><span data-ukuran="com.facebook.katana">129 MB</span></div></div>
+              <div><i class="fa-brands fa-android" style="display:block;font-size:22px;margin-bottom:6px;color:var(--accent)"></i><div class="v">11+</div></div>
+            </div>
+            <a class="btn-install" href="https://apk.hxa.my.id/api/download?pkg=com.facebook.katana">
+              <i class="fa-solid fa-download"></i> Unduh XAPK
+            </a>
+            <div class="app-about">
+              <h3>Tentang aplikasi ini</h3>
+              <div class="about-body">
+              <p>Terhubung dengan teman, kreator, dan komunitas, plus marketplace lokal.</p>
+              <p>Berkas aplikasi ini berformat XAPK (paket split) sehingga tidak bisa dipasang langsung. Pasang dulu aplikasi <a href="?id=com.apkcombo.installer">APKCombo Installer</a>, lalu buka berkas ini dari aplikasi tersebut.</p>
+              </div>
+              <button class="about-toggle" type="button" aria-expanded="false">Luaskan<i class="fa-solid fa-chevron-down"></i></button>
+              <h3>Info aplikasi</h3>
+              <table class="app-info">
+                <tr><td>Paket</td><td>com.facebook.katana</td></tr>
+                <tr><td>Pengembang</td><td>Meta Platforms, Inc.</td></tr>
+                <tr><td>Versi</td><td>v589.0.0.103.55</td></tr>
+                <tr><td>Ukuran</td><td>129 MB</td></tr>
+                <tr><td>Android minimal</td><td>11+</td></tr>
+                <tr><td>Format</td><td>XAPK</td></tr>
+                <tr><td>Sumber</td><td>APKCombo</td></tr>
+              </table>
+            </div>
+          </article>
+        </div>
+
+        <div id="detail-org.videolan.vlc" hidden>
+          <a class="back-apps" href="./"><i class="fa-solid fa-arrow-left"></i> Semua Aplikasi</a>
+          <article class="app-card">
+            <div class="app-head">
+              <img class="app-icon" src="org.videolan.vlc.png" alt="Ikon VLC for Android" loading="lazy" />
+              <div>
+                <h2 class="app-name">VLC for Android</h2>
+                <p class="app-dev">Videolabs</p>
+              </div>
+            </div>
+            <div class="app-stats">
+              <div><i class="fa-solid fa-tag" style="display:block;font-size:22px;margin-bottom:6px;color:var(--accent)"></i><div class="v"><span data-ver="org.videolan.vlc">3.7.2</span></div></div>
+              <div><i class="fa-solid fa-file-arrow-down" style="display:block;font-size:22px;margin-bottom:6px;color:var(--accent)"></i><div class="v"><span data-ukuran="org.videolan.vlc">47,4 MB</span></div></div>
+              <div><i class="fa-brands fa-android" style="display:block;font-size:22px;margin-bottom:6px;color:var(--accent)"></i><div class="v">4.2+</div></div>
+            </div>
+            <a class="btn-install" href="https://apk.hxa.my.id/api/download?pkg=org.videolan.vlc">
+              <i class="fa-solid fa-download"></i> Unduh APK
+            </a>
+            <div class="app-about">
+              <h3>Tentang aplikasi ini</h3>
+              <div class="about-body">
+              <p>Pemutar multimedia yang memutar hampir semua format audio dan video.</p>
+              </div>
+              <button class="about-toggle" type="button" aria-expanded="false">Luaskan<i class="fa-solid fa-chevron-down"></i></button>
+              <h3>Info aplikasi</h3>
+              <table class="app-info">
+                <tr><td>Paket</td><td>org.videolan.vlc</td></tr>
+                <tr><td>Pengembang</td><td>Videolabs</td></tr>
+                <tr><td>Versi</td><td>v3.7.2</td></tr>
+                <tr><td>Ukuran</td><td>47,4 MB</td></tr>
+                <tr><td>Android minimal</td><td>4.2+</td></tr>
+                <tr><td>Format</td><td>APK</td></tr>
+                <tr><td>Sumber</td><td>APKCombo</td></tr>
+              </table>
+            </div>
+          </article>
+        </div>
+
+        <div id="detail-com.apkcombo.installer" hidden>
+          <a class="back-apps" href="./"><i class="fa-solid fa-arrow-left"></i> Semua Aplikasi</a>
+          <article class="app-card">
+            <div class="app-head">
+              <img class="app-icon" src="com.apkcombo.installer.png" alt="Ikon APKCombo Installer" loading="lazy" />
+              <div>
+                <h2 class="app-name">APKCombo Installer</h2>
+                <p class="app-dev">APKCombo</p>
+              </div>
+            </div>
+            <div class="app-stats">
+              <div><i class="fa-solid fa-tag" style="display:block;font-size:22px;margin-bottom:6px;color:var(--accent)"></i><div class="v"><span data-ver="com.apkcombo.installer">1.0.6</span></div></div>
+              <div><i class="fa-solid fa-file-arrow-down" style="display:block;font-size:22px;margin-bottom:6px;color:var(--accent)"></i><div class="v"><span data-ukuran="com.apkcombo.installer">3,0 MB</span></div></div>
+              <div><i class="fa-brands fa-android" style="display:block;font-size:22px;margin-bottom:6px;color:var(--accent)"></i><div class="v">7.0+</div></div>
+            </div>
+            <a class="btn-install" href="https://apk.hxa.my.id/api/download?pkg=com.apkcombo.installer">
+              <i class="fa-solid fa-download"></i> Unduh APK
+            </a>
+            <div class="app-about">
+              <h3>Tentang aplikasi ini</h3>
+              <div class="about-body">
+              <p>Installer resmi APKCombo untuk memasang berkas XAPK dan paket split.</p>
+              </div>
+              <button class="about-toggle" type="button" aria-expanded="false">Luaskan<i class="fa-solid fa-chevron-down"></i></button>
+              <h3>Info aplikasi</h3>
+              <table class="app-info">
+                <tr><td>Paket</td><td>com.apkcombo.installer</td></tr>
+                <tr><td>Pengembang</td><td>APKCombo</td></tr>
+                <tr><td>Versi</td><td>v1.0.6</td></tr>
+                <tr><td>Ukuran</td><td>3,0 MB</td></tr>
+                <tr><td>Android minimal</td><td>7.0+</td></tr>
+                <tr><td>Format</td><td>APK</td></tr>
+                <tr><td>Sumber</td><td>APKCombo</td></tr>
+              </table>
+            </div>
+          </article>
+        </div>
+
       </div>
 
       <a href="../" class="back-link">
@@ -314,5 +751,8 @@
   </script>
   <script src="../config.js"></script>
   <script src="../script.js"></script>
+<script>
+fetch("https://apk.hxa.my.id/api/katalog").then(function(r){return r.ok?r.json():null}).then(function(d){if(!d||!d.aplikasi)return;d.aplikasi.forEach(function(a){document.querySelectorAll('[data-ver="'+a.paket+'"]').forEach(function(el){el.textContent=a.versi});document.querySelectorAll('[data-ukuran="'+a.paket+'"]').forEach(function(el){el.textContent=(a.ukuranTeks||"").replace(".", ",")})})}).catch(function(){});
+</script>
 </body>
 </html>
