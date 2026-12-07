@@ -45,12 +45,36 @@
 
   <style>
     .apps-wrap { max-width: 880px; margin: 0 auto; text-align: left; }
+
+    /* daftar aplikasi: cuma ikon, nama, rating */
+    .store-grid {
+      display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+      gap: 18px; margin: 28px 0 8px;
+    }
+    .store-tile {
+      display: block; text-decoration: none; color: var(--text);
+      background: var(--glass-bg);
+      border: 1px solid color-mix(in srgb, var(--text) 12%, transparent);
+      border-radius: 22px; padding: 20px 14px 16px; text-align: center;
+      box-shadow: 0 8px 22px var(--glass-shadow);
+    }
+    .store-tile:hover { border-color: var(--accent); }
+    .store-tile img {
+      width: 84px; height: 84px; border-radius: 21px;
+      box-shadow: 0 5px 14px rgba(0,0,0,.25);
+    }
+    .store-tile .t-name { font-weight: 700; font-size: 1.05rem; margin: 12px 0 5px; }
+    .store-tile .t-stars { color: var(--muted); font-size: .9rem; }
+    .store-tile .t-stars i { color: #f5a623; }
+
+    /* detail aplikasi */
+    .back-apps { display: inline-block; margin: 18px 0 0; color: var(--accent); font-weight: 600; text-decoration: none; }
     .app-card {
       background: var(--glass-bg);
       border: 1px solid color-mix(in srgb, var(--text) 12%, transparent);
       border-radius: 24px;
       padding: 26px;
-      margin: 26px 0;
+      margin: 18px 0 26px;
       box-shadow: 0 12px 32px var(--glass-shadow);
     }
     .app-head { display: flex; gap: 20px; align-items: center; }
@@ -61,6 +85,8 @@
     .app-name { margin: 0; font-size: 1.7rem; line-height: 1.15; }
     .app-dev { color: var(--accent); font-weight: 600; margin: 4px 0 2px; }
     .app-cat { color: var(--muted); font-size: .92rem; margin: 0; }
+    .app-rating { color: var(--muted); font-size: .92rem; margin: 6px 0 0; }
+    .app-rating i { color: #f5a623; }
     .badge-soon {
       display: inline-block; margin-top: 8px; padding: 3px 12px; border-radius: 999px;
       font-size: .8rem; font-weight: 700; color: #7c2d12;
@@ -90,6 +116,7 @@
     .app-info { width: 100%; border-collapse: collapse; margin-top: 8px; font-size: .95rem; }
     .app-info td { padding: 8px 4px; border-top: 1px solid color-mix(in srgb, var(--text) 10%, transparent); vertical-align: top; }
     .app-info td:first-child { color: var(--muted); width: 42%; }
+    [hidden] { display: none !important; }
     @media (max-width: 560px) {
       .app-card { padding: 20px 18px; }
       .app-icon { width: 76px; height: 76px; border-radius: 20px; }
@@ -103,97 +130,118 @@
       <button id="themeToggle" class="theme-toggle" aria-label="Toggle theme"></button>
 
       <h1 class="page-title">Aplikasi</h1>
-      <p class="page-subtitle">Aplikasi Android buatan CraXID. Gratis, tanpa iklan dari kami, unduh langsung APK-nya di sini.</p>
+      <p class="page-subtitle" id="appsSubtitle">Aplikasi Android buatan CraXID. Gratis, unduh langsung APK-nya. Ketuk aplikasinya buat lihat detail.</p>
 
       <div class="apps-wrap">
 
-        <article class="app-card" id="mousike">
-          <div class="app-head">
-            <img class="app-icon" src="mousike.png" alt="Ikon Mousike" loading="lazy" />
-            <div>
-              <h2 class="app-name">Mousike</h2>
-              <p class="app-dev">CraXID</p>
-              <p class="app-cat">Musik &amp; Audio</p>
-            </div>
-          </div>
-
-          <div class="app-stats">
-            <div><div class="v">1.5.11</div><div class="k">Versi</div></div>
-            <div><div class="v">8,3 MB</div><div class="k">Ukuran (arm64)</div></div>
-            <div><div class="v">7.0+</div><div class="k">Android minimal</div></div>
-          </div>
-
-          <a class="btn-install" href="https://github.com/craxid/mousike/releases/download/v1.5.11/Mousike-v1.5.11-arm64-v8a.apk">
-            <i class="fa-solid fa-download"></i> Unduh APK
+        <div class="store-grid" id="storeGrid">
+          <a class="store-tile" href="?id=hxa.my.id.mousike">
+            <img src="mousike.png" alt="Ikon Mousike" loading="lazy" />
+            <div class="t-name">Mousike</div>
+            <div class="t-stars"><i class="fa-solid fa-star"></i> <span data-stars="craxid/mousike">12</span></div>
           </a>
-          <p class="alt-downloads">
-            Arsitektur lain:
-            <a href="https://github.com/craxid/mousike/releases/download/v1.5.11/Mousike-v1.5.11.apk">Universal (12,2 MB)</a> ·
-            <a href="https://github.com/craxid/mousike/releases/download/v1.5.11/Mousike-v1.5.11-armeabi-v7a.apk">ARM 32-bit (7,7 MB)</a> ·
-            <a href="https://github.com/craxid/mousike/releases/download/v1.5.11/Mousike-v1.5.11-x86_64.apk">x86_64 (8,4 MB)</a>
-          </p>
-
-          <div class="app-about">
-            <h3>Tentang aplikasi ini</h3>
-            <p>Pemutar musik Android dengan mesin putar ala YouTube Music. Cari dan putar lagu tanpa batas, baca lirik yang tersinkron, unduh lagu sampai kualitas Hi-Res, dan atur suara pakai equalizer 10 pita. Tampilannya meniru YouTube Music, jadi langsung terasa akrab.</p>
-            <ul class="app-feats">
-              <li><i class="fa-solid fa-play"></i><span>Streaming lagu ala YouTube Music, pencarian mengutamakan lagu resmi dan dimuat bertahap.</span></li>
-              <li><i class="fa-solid fa-align-left"></i><span>Lirik tersinkron dari banyak sumber, lengkap dengan alih aksara romaji dan terjemahan Bahasa Indonesia.</span></li>
-              <li><i class="fa-solid fa-download"></i><span>Unduh lagu per kualitas, termasuk FLAC Hi-Res 24-bit yang lossless.</span></li>
-              <li><i class="fa-solid fa-sliders"></i><span>Equalizer 10 pita dengan preset kustom, plus mode USB Langsung bit-perfect buat DAC.</span></li>
-              <li><i class="fa-solid fa-folder-open"></i><span>Perpustakaan musik lokal, playlist, lagu favorit, antrean putar, dan pewaktu tidur.</span></li>
-              <li><i class="fa-solid fa-rotate"></i><span>Pembaruan versi baru langsung dari dalam aplikasi.</span></li>
-            </ul>
-            <h3>Info aplikasi</h3>
-            <table class="app-info">
-              <tr><td>Diperbarui</td><td>7 Desember 2026</td></tr>
-              <tr><td>Versi</td><td>1.5.11</td></tr>
-              <tr><td>Paket</td><td>id.my.hxa.musik</td></tr>
-              <tr><td>Repositori</td><td><a href="https://github.com/craxid/mousike">github.com/craxid/mousike</a></td></tr>
-            </table>
-          </div>
-        </article>
-
-        <article class="app-card" id="magerin">
-          <div class="app-head">
-            <img class="app-icon" src="magerin.png" alt="Ikon Magerin" loading="lazy" />
-            <div>
-              <h2 class="app-name">Magerin</h2>
-              <p class="app-dev">CraXID</p>
-              <p class="app-cat">Hiburan · YouTube versi web</p>
-              <span class="badge-soon">Segera Hadir</span>
-            </div>
-          </div>
-
-          <div class="app-stats">
-            <div><div class="v">1.0.0</div><div class="k">Versi</div></div>
-            <div><div class="v">Ringan</div><div class="k">Tanpa dependensi</div></div>
-            <div><div class="v">5.0+</div><div class="k">Android minimal</div></div>
-          </div>
-
-          <a class="btn-install disabled" href="#" aria-disabled="true">
-            <i class="fa-solid fa-hourglass-half"></i> APK Sedang Disiapkan
+          <a class="store-tile" href="?id=hxa.my.id.magerin">
+            <img src="magerin.png" alt="Ikon Magerin" loading="lazy" />
+            <div class="t-name">Magerin</div>
+            <div class="t-stars"><i class="fa-solid fa-star"></i> <span data-stars="craxid/magerin">0</span></div>
           </a>
-          <p class="alt-downloads">Versi 1.0.0 sedang dalam persiapan rilis. Tombol unduh aktif begitu APK-nya terbit.</p>
+        </div>
 
-          <div class="app-about">
-            <h3>Tentang aplikasi ini</h3>
-            <p>Nonton YouTube versi web tanpa iklan, intro dilewati otomatis. Pagarnya yang berjaga, kamu rebahan aja. Magerin membuka YouTube versi web di WebView yang sudah dirapikan: iklan dihadang tiga lapis, intro dan outro ada tombol lewatinya, dan video tetap jalan walau layar mati.</p>
-            <ul class="app-feats">
-              <li><i class="fa-solid fa-shield-halved"></i><span>Anti iklan 3 lapis: blokir domain iklan, sembunyikan slot iklan di halaman, dan lewati iklan video otomatis.</span></li>
-              <li><i class="fa-solid fa-forward"></i><span>Lewati Intro &amp; Outro memakai data SponsorBlock, jalan di potret maupun layar penuh.</span></li>
-              <li><i class="fa-solid fa-moon"></i><span>Putar latar belakang: audio tetap jalan saat layar mati atau pindah aplikasi, plus Picture-in-Picture.</span></li>
-              <li><i class="fa-solid fa-expand"></i><span>Layar penuh bersih sampai ke area kamera punch hole, tanpa bilah hitam miring.</span></li>
-              <li><i class="fa-solid fa-gear"></i><span>Layar awal native untuk semua setelan dan hapus data login, login Google tersimpan antar sesi.</span></li>
-            </ul>
-            <h3>Info aplikasi</h3>
-            <table class="app-info">
-              <tr><td>Versi</td><td>1.0.0 (persiapan rilis)</td></tr>
-              <tr><td>Paket</td><td>id.my.hxa.magerin</td></tr>
-              <tr><td>Pengembang</td><td>CraXID</td></tr>
-            </table>
-          </div>
-        </article>
+        <div id="detail-hxa.my.id.mousike" hidden>
+          <a class="back-apps" href="./"><i class="fa-solid fa-arrow-left"></i> Semua Aplikasi</a>
+          <article class="app-card">
+            <div class="app-head">
+              <img class="app-icon" src="mousike.png" alt="Ikon Mousike" loading="lazy" />
+              <div>
+                <h2 class="app-name">Mousike</h2>
+                <p class="app-dev">CraXID</p>
+                <p class="app-cat">Musik &amp; Audio</p>
+                <p class="app-rating"><i class="fa-solid fa-star"></i> <span data-stars="craxid/mousike">12</span> di GitHub</p>
+              </div>
+            </div>
+
+            <div class="app-stats">
+              <div><div class="v">1.5.11</div><div class="k">Versi</div></div>
+              <div><div class="v">8,3 MB</div><div class="k">Ukuran (arm64)</div></div>
+              <div><div class="v">7.0+</div><div class="k">Android minimal</div></div>
+            </div>
+
+            <a class="btn-install" href="https://github.com/craxid/mousike/releases/download/v1.5.11/Mousike-v1.5.11-arm64-v8a.apk">
+              <i class="fa-solid fa-download"></i> Unduh APK
+            </a>
+            <p class="alt-downloads">
+              Arsitektur lain:
+              <a href="https://github.com/craxid/mousike/releases/download/v1.5.11/Mousike-v1.5.11.apk">Universal (12,2 MB)</a> ·
+              <a href="https://github.com/craxid/mousike/releases/download/v1.5.11/Mousike-v1.5.11-armeabi-v7a.apk">ARM 32-bit (7,7 MB)</a> ·
+              <a href="https://github.com/craxid/mousike/releases/download/v1.5.11/Mousike-v1.5.11-x86_64.apk">x86_64 (8,4 MB)</a>
+            </p>
+
+            <div class="app-about">
+              <h3>Tentang aplikasi ini</h3>
+              <p>Pemutar musik Android dengan mesin putar ala YouTube Music. Cari dan putar lagu tanpa batas, baca lirik yang tersinkron, unduh lagu sampai kualitas Hi-Res, dan atur suara pakai equalizer 10 pita. Tampilannya meniru YouTube Music, jadi langsung terasa akrab.</p>
+              <ul class="app-feats">
+                <li><i class="fa-solid fa-play"></i><span>Streaming lagu ala YouTube Music, pencarian mengutamakan lagu resmi dan dimuat bertahap.</span></li>
+                <li><i class="fa-solid fa-align-left"></i><span>Lirik tersinkron dari banyak sumber, lengkap dengan alih aksara romaji dan terjemahan Bahasa Indonesia.</span></li>
+                <li><i class="fa-solid fa-download"></i><span>Unduh lagu per kualitas, termasuk FLAC Hi-Res 24-bit yang lossless.</span></li>
+                <li><i class="fa-solid fa-sliders"></i><span>Equalizer 10 pita dengan preset kustom, plus mode USB Langsung bit-perfect buat DAC.</span></li>
+                <li><i class="fa-solid fa-folder-open"></i><span>Perpustakaan musik lokal, playlist, lagu favorit, antrean putar, dan pewaktu tidur.</span></li>
+                <li><i class="fa-solid fa-rotate"></i><span>Pembaruan versi baru langsung dari dalam aplikasi.</span></li>
+              </ul>
+              <h3>Info aplikasi</h3>
+              <table class="app-info">
+                <tr><td>Diperbarui</td><td>7 Desember 2026</td></tr>
+                <tr><td>Versi</td><td>1.5.11</td></tr>
+                <tr><td>Paket</td><td>id.my.hxa.musik</td></tr>
+                <tr><td>Repositori</td><td><a href="https://github.com/craxid/mousike">github.com/craxid/mousike</a></td></tr>
+              </table>
+            </div>
+          </article>
+        </div>
+
+        <div id="detail-hxa.my.id.magerin" hidden>
+          <a class="back-apps" href="./"><i class="fa-solid fa-arrow-left"></i> Semua Aplikasi</a>
+          <article class="app-card">
+            <div class="app-head">
+              <img class="app-icon" src="magerin.png" alt="Ikon Magerin" loading="lazy" />
+              <div>
+                <h2 class="app-name">Magerin</h2>
+                <p class="app-dev">CraXID</p>
+                <p class="app-cat">Hiburan · YouTube versi web</p>
+                <p class="app-rating"><i class="fa-solid fa-star"></i> <span data-stars="craxid/magerin">0</span> di GitHub</p>
+                <span class="badge-soon">Segera Hadir</span>
+              </div>
+            </div>
+
+            <div class="app-stats">
+              <div><div class="v">1.0.0</div><div class="k">Versi</div></div>
+              <div><div class="v">Ringan</div><div class="k">Tanpa dependensi</div></div>
+              <div><div class="v">5.0+</div><div class="k">Android minimal</div></div>
+            </div>
+
+            <a class="btn-install disabled" href="#" aria-disabled="true">
+              <i class="fa-solid fa-hourglass-half"></i> APK Sedang Disiapkan
+            </a>
+            <p class="alt-downloads">Versi 1.0.0 sedang dalam persiapan rilis. Tombol unduh aktif begitu APK-nya terbit.</p>
+
+            <div class="app-about">
+              <h3>Tentang aplikasi ini</h3>
+              <p>Nonton YouTube versi web tanpa iklan, intro dilewati otomatis. Pagarnya yang berjaga, kamu rebahan aja. Magerin membuka YouTube versi web di WebView yang sudah dirapikan: iklan dihadang tiga lapis, intro dan outro ada tombol lewatinya, dan video tetap jalan walau layar mati.</p>
+              <ul class="app-feats">
+                <li><i class="fa-solid fa-shield-halved"></i><span>Anti iklan 3 lapis: blokir domain iklan, sembunyikan slot iklan di halaman, dan lewati iklan video otomatis.</span></li>
+                <li><i class="fa-solid fa-forward"></i><span>Lewati Intro &amp; Outro memakai data SponsorBlock, jalan di potret maupun layar penuh.</span></li>
+                <li><i class="fa-solid fa-moon"></i><span>Putar latar belakang: audio tetap jalan saat layar mati atau pindah aplikasi, plus Picture-in-Picture.</span></li>
+                <li><i class="fa-solid fa-expand"></i><span>Layar penuh bersih sampai ke area kamera punch hole, tanpa bilah hitam miring.</span></li>
+                <li><i class="fa-solid fa-gear"></i><span>Layar awal native untuk semua setelan dan hapus data login, login Google tersimpan antar sesi.</span></li>
+              </ul>
+              <h3>Info aplikasi</h3>
+              <table class="app-info">
+                <tr><td>Versi</td><td>1.0.0 (persiapan rilis)</td></tr>
+                <tr><td>Paket</td><td>id.my.hxa.magerin</td></tr>
+                <tr><td>Pengembang</td><td>CraXID</td></tr>
+              </table>
+            </div>
+          </article>
+        </div>
 
       </div>
 
@@ -213,6 +261,30 @@
     </footer>
   </main>
 
+  <script>
+    (function () {
+      var id = new URLSearchParams(location.search).get("id");
+      var detail = id ? document.getElementById("detail-" + id) : null;
+      if (detail) {
+        document.getElementById("storeGrid").hidden = true;
+        document.getElementById("appsSubtitle").hidden = true;
+        detail.hidden = false;
+        var name = detail.querySelector(".app-name");
+        if (name) document.title = name.textContent + " - CraXID Project";
+      }
+      ["craxid/mousike", "craxid/magerin"].forEach(function (repo) {
+        fetch("https://api.github.com/repos/" + repo)
+          .then(function (r) { return r.ok ? r.json() : null; })
+          .then(function (d) {
+            if (!d || typeof d.stargazers_count !== "number") return;
+            document.querySelectorAll('[data-stars="' + repo + '"]').forEach(function (el) {
+              el.textContent = d.stargazers_count;
+            });
+          })
+          .catch(function () {});
+      });
+    })();
+  </script>
   <script src="../config.js"></script>
   <script src="../script.js"></script>
 </body>
