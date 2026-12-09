@@ -1,6 +1,11 @@
 {
-  "versionCode": 21,
-  "versionName": "1.0.5",
-  "url": "https://github.com/craxid/lazytube/releases/download/v1.0.5/LazyTube-v1.0.5.apk",
-  "notes": "Fitur PiP dihapus. Perbaikan bug kecil."
+
+  "versionCode": 23,
+
+  "versionName": "1.0.6",
+
+  "url": "https://github.com/craxid/lazytube/releases/download/v1.0.6/LazyTube-v1.0.6.apk",
+
+  "notes": "Setelan segmen SponsorBlock dipecah per fitur. Fitur putar latar belakang dihapus. Ada tombol kirim saran dan laporkan bug, urutan tombol di layar awal dirapikan."
+
 }
