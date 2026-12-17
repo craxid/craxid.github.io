@@ -67,7 +67,7 @@ Siapkan dua hal ini:
 <p style="margin:6px 0 10px">Aplikasi flash firmware KT02H20 buat Android, by CraXID Project</p>
 <img src="https://img.shields.io/github/v/release/craxid/kt-flasher" alt="Versi rilis terbaru KT Flasher">
 <img src="https://img.shields.io/github/stars/craxid/kt-flasher" alt="Bintang repo KT Flasher">
-<div style="margin-top:12px"><a class="tombol-unduh" href="https://github.com/craxid/kt-flasher/releases/latest"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m7 11 5 5 5-5"/><path d="M4 21h16"/></svg>Unduh KT Flasher</a></div>
+<div style="margin-top:12px"><a class="tombol-unduh" href="https://crax.my.id/?id=io.github.craxid.ktflasher"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m7 11 5 5 5-5"/><path d="M4 21h16"/></svg>Unduh KT Flasher</a></div>
 </div>
 
 **2. Firmware resmi JadeAudio JA11 V2.2 dari FiiO.** Berkasnya berupa ZIP sekitar 9 MB dari server resmi FiiO. Ekstrak dulu, yang kita butuhkan cuma berkas `JadeAudio JA11_V2.2.bin` di dalam folder `Firmware`. Di dalam ZIP itu juga ada upgrade tool buat Windows dari FiiO, abaikan aja, kita nggak pakai itu. Data firmware yang benar: ukuran **67.312 byte**, **67 paket**, chip **KT02H20B**, CRC **0xcf975bc0**. Nanti langkah validasi bakal nampilin angka-angka ini, cocokkan ya. Kalau beda, berarti berkasmu salah atau rusak.
